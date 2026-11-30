@@ -120,15 +120,15 @@ public class PlayerScript : MonoBehaviour
 
     void LostLife()
     {
-        
-
-        lives--;
-
-        if (lives == 0)
+        if (lives <= 0)
         {
             GameOver();
         }
 
+
+        lives--;
+
+        
         Manager.freeze = true;
 
         Invoke("RespawnPlayer", 2);

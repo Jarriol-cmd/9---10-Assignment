@@ -73,28 +73,28 @@ public class EnemyScript : MonoBehaviour
             {
                 FireBullet(2);
 
-                timer = Random.Range(60, 180);
+                timer = Random.Range(1, 180);
             }
             
             if (gameObject.name == "Leaffly")
             {
                 FireBullet(3);
 
-                timer = Random.Range(90, 150);
+                timer = Random.Range(1, 256);
             }
 
             if (gameObject.name == "Sprite")
             {
                 FireBullet(1);
 
-                timer = Random.Range(20, 100);
+                timer = Random.Range(1, 143);
             }
 
             if (gameObject.name == "Bugger")
             {
                 FireBullet(1);
 
-                timer = Random.Range(50, 150);
+                timer = Random.Range(1, 237);
             }
         }
 
@@ -143,7 +143,7 @@ public class EnemyScript : MonoBehaviour
             if (gameObject.name == "Bugger")
             {
                 rb.linearVelocity = new Vector2(0, -1);
-                rb.transform.localScale = new Vector3(0.6f, 1, 1);
+                
             }
 
             

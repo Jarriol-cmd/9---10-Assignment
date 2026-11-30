@@ -12,4 +12,14 @@ public class Buttons : MonoBehaviour
     {
         SceneManager.LoadSceneAsync("Gameplay");
     }
+
+    public void PauseGameplay()
+    {
+        Manager.freeze = true;
+    }
+
+    public void ResumeGameplay()
+    {
+        Manager.freeze=false;
+    }
 }
