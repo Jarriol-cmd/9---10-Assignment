@@ -49,6 +49,8 @@ public class EnemyMoveScript : MonoBehaviour
                 wayToMove = -0.5f;
 
                 moveOnDown();
+
+                enemyCheck1.transform.position = new Vector2(enemyCheck1.transform.position.x - 1f, enemyCheck1.transform.position.y);
             }
 
             if (enemyCheck2.transform.position.x <= -9.37f)
