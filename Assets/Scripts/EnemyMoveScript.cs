@@ -1,7 +1,9 @@
+using NUnit.Framework;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 public class EnemyMoveScript : MonoBehaviour
 {
@@ -10,7 +12,7 @@ public class EnemyMoveScript : MonoBehaviour
 
     public GameObject[] enemiesToMove;
 
-    float wayToMove = 0.5f;
+    float wayToMove = 0.5f - (0.01f * EnemyScript.baseDifficulty);
 
     float timer = 0.5f;
 
@@ -19,12 +21,14 @@ public class EnemyMoveScript : MonoBehaviour
     public GameObject enemyCheck1;
     public GameObject enemyCheck2;
 
+    float resetTimer = 1;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentEnemy = 0;
 
+        resetTimer = 0;
     }
 
     // Update is called once per frame
@@ -67,7 +71,7 @@ public class EnemyMoveScript : MonoBehaviour
 
             else
             {
-                if(enemy != enemiesToMove[64] && enemy.activeInHierarchy == true)
+                if (enemy != enemiesToMove[64] && enemy.activeInHierarchy == true)
                 {
                     enemy = enemiesToMove[currentEnemy + 1];
                 }
@@ -76,6 +80,7 @@ public class EnemyMoveScript : MonoBehaviour
                 {
                     enemy = enemiesToMove[1];
                 }
+
                 
             }
 
@@ -87,10 +92,9 @@ public class EnemyMoveScript : MonoBehaviour
                 currentEnemy = 0;
             }
 
-
             timer = 0.02f;
 
-            if(enemyCheck1.activeInHierarchy == false)
+            if (enemyCheck1.activeInHierarchy == false)
             {
                 enemyCheck1 = enemiesToMove[checkers + 1];
                 checkers++;
@@ -113,8 +117,22 @@ public class EnemyMoveScript : MonoBehaviour
                     checkers2 = 65;
                 }
             }
-        }
 
+
+            if (Manager.enemiesLeft <= 0)
+            {
+                resetTimer -= Time.deltaTime;
+
+                if (resetTimer <= 0)
+                {
+                    EnemyScript.baseDifficulty += 1;
+
+                    SceneManager.LoadSceneAsync("Gameplay");
+                }
+            }
+
+
+        }
     }
 
 

@@ -10,6 +10,10 @@ public class EnemyScript : MonoBehaviour
     public PlayerScript player;
     public GameObject bullet;
 
+    int baseScore;
+
+    public static int baseDifficulty = 1;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,6 +25,8 @@ public class EnemyScript : MonoBehaviour
             bullet = null;
 
             enemyHealth = 3;
+
+            baseScore = (10 * baseDifficulty);
         }
 
         else
@@ -28,6 +34,25 @@ public class EnemyScript : MonoBehaviour
             enemyHealth = 1;
         }
 
+        if (gameObject.name == "Bugger")
+        {
+            baseScore = (20 * baseDifficulty);
+        }
+
+        if (gameObject.name == "Goober")
+        {
+            baseScore = (30 * baseDifficulty);
+        }
+
+        if (gameObject.name == "Leaffly")
+        {
+            baseScore = (40 * baseDifficulty);
+        }
+
+        if (gameObject.name == "Sprite")
+        {
+            baseScore = (50 * baseDifficulty);
+        }
     }
 
     // Update is called once per frame
@@ -98,8 +123,12 @@ public class EnemyScript : MonoBehaviour
             }
         }
 
-        if(enemyHealth <= 0)
+        if(enemyHealth <= 0 && gameObject.activeInHierarchy == true)
         {
+            PlayerScript.score = PlayerScript.score + baseScore;
+
+            Manager.enemiesLeft--;
+
             gameObject.SetActive(false);
         }
     }

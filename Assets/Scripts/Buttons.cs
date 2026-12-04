@@ -8,11 +8,18 @@ public class Buttons : MonoBehaviour
         SceneManager.LoadSceneAsync("Menu");
 
         AudioManager.instance.StopClip(AudioChannel.Music);
+
+        PlayerScript.score = 0;
     }
 
     public void ToGameplay()
     {
         SceneManager.LoadSceneAsync("Gameplay");
+
+        Manager.freeze = false;
+
+        EnemyScript.baseDifficulty = 1;
+        PlayerScript.score = 0;
 
         AudioManager.instance.StopClip(AudioChannel.Music);
     }

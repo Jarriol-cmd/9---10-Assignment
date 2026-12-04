@@ -7,6 +7,9 @@ using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
+
+    public GameObject gameOverScreen;
+
     public bool buttonPressed;
 
     public Button leftButton;
@@ -18,8 +21,11 @@ public class PlayerScript : MonoBehaviour
     public int bulletSpawned;
 
     public TextMeshProUGUI livesCount;
+    public TextMeshProUGUI scoreCount;
 
     public GameObject respawnPoint;
+
+    public static int score;
 
     Rigidbody2D rb;
 
@@ -32,12 +38,15 @@ public class PlayerScript : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(Manager.freeze == true)
+        scoreCount.text = "Score: " + score;
+
+        if (Manager.freeze == true)
         {
             return;
         }
@@ -120,18 +129,21 @@ public class PlayerScript : MonoBehaviour
 
     void LostLife()
     {
+        lives--;
+
         if (lives <= 0)
         {
             GameOver();
         }
 
+        else
+        {
+            Invoke("RespawnPlayer", 2);
+        }
 
-        lives--;
-
-        
         Manager.freeze = true;
 
-        Invoke("RespawnPlayer", 2);
+        
     }
 
     void RespawnPlayer()
@@ -142,6 +154,8 @@ public class PlayerScript : MonoBehaviour
         bulletColl = 0;
 
         livesCount.text = "Lives: " + lives;
+
+        score -= 250;
         
         Manager.freeze = false;
     }
@@ -149,5 +163,7 @@ public class PlayerScript : MonoBehaviour
     void GameOver()
     {
         Manager.freeze = true;
+
+        gameOverScreen.SetActive(true);
     }
 }
