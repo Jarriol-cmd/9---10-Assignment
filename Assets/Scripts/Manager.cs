@@ -9,10 +9,7 @@ public class Manager : MonoBehaviour
     private void Start()
     {
         enemiesLeft = 65;
-    }
 
-    private void Update()
-    {
-        Debug.Log(enemiesLeft);
     }
+    
 }

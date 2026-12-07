@@ -12,23 +12,21 @@ public class EnemyMoveScript : MonoBehaviour
 
     public GameObject[] enemiesToMove;
 
-    float wayToMove = 0.5f - (0.01f * EnemyScript.baseDifficulty);
+    float wayToMove = 0.5f;
 
-    float timer = 0.5f;
+    float timer = 0.5f - (0.02f * EnemyScript.baseDifficulty);
 
     int currentEnemy;
 
     public GameObject enemyCheck1;
     public GameObject enemyCheck2;
 
-    float resetTimer = 1;
+    float resetTimer = 2;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentEnemy = 0;
-
-        resetTimer = 0;
     }
 
     // Update is called once per frame
@@ -64,14 +62,14 @@ public class EnemyMoveScript : MonoBehaviour
                 moveOnDown();
             }
 
-            if (enemy != null)
+            if (enemy.activeInHierarchy == true)
             {
                 enemy.transform.position = new Vector2(enemy.transform.position.x + wayToMove, enemy.transform.position.y);
             }
 
             else
             {
-                if (enemy != enemiesToMove[64] && enemy.activeInHierarchy == true)
+                if (enemy != enemiesToMove[64] && enemy.activeInHierarchy == false)
                 {
                     enemy = enemiesToMove[currentEnemy + 1];
                 }
@@ -84,7 +82,7 @@ public class EnemyMoveScript : MonoBehaviour
                 
             }
 
-            currentEnemy++;
+            currentEnemy += 1;
 
 
             if (currentEnemy >= enemiesToMove.Length)
@@ -131,6 +129,11 @@ public class EnemyMoveScript : MonoBehaviour
                 }
             }
 
+            if(enemy == null)
+            {
+                Manager.enemiesLeft = 0;
+            }
+
 
         }
     }
@@ -140,7 +143,7 @@ public class EnemyMoveScript : MonoBehaviour
     {
         foreach (GameObject allEnemy in enemiesToMove)
         {
-            if(allEnemy.activeInHierarchy != false)
+            if(allEnemy.activeInHierarchy == true)
             {
                 allEnemy.transform.position = new Vector2(allEnemy.transform.position.x + wayToMove, allEnemy.transform.position.y - 0.5f);
 

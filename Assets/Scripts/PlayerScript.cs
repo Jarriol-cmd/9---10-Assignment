@@ -2,11 +2,14 @@ using TMPro;
 using Unity.VectorGraphics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch;
 
 public class PlayerScript : MonoBehaviour
 {
+    
 
     public GameObject gameOverScreen;
 
@@ -165,5 +168,12 @@ public class PlayerScript : MonoBehaviour
         Manager.freeze = true;
 
         gameOverScreen.SetActive(true);
+    }
+
+
+    private void OnEnable()
+    {
+        EnhancedTouch.TouchSimulation.Enable();
+        EnhancedTouch.EnhancedTouchSupport.Enable();
     }
 }
